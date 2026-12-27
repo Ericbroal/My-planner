@@ -92,7 +92,7 @@ body.light{color-scheme:light;--bg:#f6f7f8;--surface:#fff;--raise:#eef0f3;--line
 .next{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:var(--r);padding:12px 14px}.next div{flex:1;min-width:0;overflow-wrap:anywhere}.next strong{display:block;font:600 17px var(--head)}
 .warnbar{border:0;background:var(--surface);color:var(--bad);text-align:left}
 .tl{position:relative;touch-action:pan-y}
-.tlwrap{height:max(320px,calc(100dvh - 350px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));overflow-y:auto;scrollbar-width:none;padding-top:2px}
+.tlwrap{height:max(320px,calc(100dvh - 364px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));overflow-y:auto;scrollbar-width:none;padding-top:2px}
 .hr{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
 .hr span{position:absolute;top:2px;left:0;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .slot{position:absolute;left:52px;right:0;border:0;border-radius:0;min-height:0;padding:0}
@@ -120,6 +120,44 @@ ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-si
 #nowDlg[open]{display:flex;flex-direction:column;justify-content:center;gap:16px}
 #nowTitle{font:600 34px/1.15 var(--head);overflow-wrap:anywhere}#nowCount{font:600 56px var(--head);color:var(--accent);font-variant-numeric:tabular-nums}
 #wall{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat}
+/* iPhone-style shape and motion */
+:root{--spring:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+html{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:99px;transition:transform .35s var(--pop),background-color .25s,border-color .25s,color .25s,opacity .2s}
+button:active{transform:scale(.93);opacity:.8;transition-duration:.08s}
+li,.card,.next,.ev,.stats div,.grid button,.week button,.warnbar{border-radius:var(--r)}
+li{transition:transform .35s var(--pop)}li:active{transform:scale(.985)}
+.ck{border-radius:50%}li.done .ck,.ev.done .ck{animation:tick .4s var(--pop)}@keyframes tick{from{transform:scale(.4)}}
+.seg{border-radius:99px}.seg button{border-radius:99px}
+input,select,textarea{border-radius:min(var(--r),16px)}
+.ck,.days button,.sw button{aspect-ratio:1}.days button{min-height:0}
+nav,.dock{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.enter{animation:in .42s var(--spring)}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.toast{animation:up .42s var(--spring);border-radius:22px}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+dialog[open]{animation:up .4s var(--spring)}
+#dlg,#hdlg{margin:auto auto 0;width:100%;max-width:640px;border-radius:28px 28px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#dlg[open],#hdlg[open]{animation:sheet .48s var(--spring)}@keyframes sheet{from{transform:translateY(100%)}}
+body.typing nav{display:none}body.typing .dock{bottom:0}
+#alarm{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;background:var(--bg);text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+#alarm[open]{display:flex;flex-direction:column;justify-content:center;gap:14px}
+#alarm button{min-height:56px;font-size:17px}
+#alarmTitle{font:600 34px/1.15 var(--head);overflow-wrap:anywhere}#alarmTime{font:600 56px var(--head);color:var(--accent);animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* floating rounded bottom bar */
+:root{--navb:max(8px,calc(env(safe-area-inset-bottom,0px) - 12px))}
+main{padding-bottom:calc(var(--navb) + 148px)}
+nav{left:12px;right:12px;bottom:var(--navb);max-width:480px;margin:0 auto;padding:5px;border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px #0005;background:color-mix(in srgb,var(--surface) 76%,transparent)}
+nav::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:99px;background:var(--raise);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--spring)}
+nav button{position:relative;max-width:none;min-height:46px}
+.dock{left:12px;right:12px;bottom:calc(var(--navb) + 66px);max-width:480px;margin:0 auto;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dock form{gap:4px;padding:5px;border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px #0005;background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:border-color .25s}
+.dock form:focus-within{border-color:var(--accent)}
+.dock form.add input{border:0;background:none;outline:none;padding:10px 14px}
+.dock button{min-height:44px;padding:8px 20px}
+body.typing .dock{bottom:8px}
+.toast{bottom:calc(var(--navb) + 132px)!important}
+main::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--navb) + 140px);background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none;z-index:3}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 </style>
 </head>
 <body>
@@ -162,7 +200,7 @@ ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-si
   <label>Custom accent <input type="color" id="s-color"></label>
   <label>Background <select id="s-bg"><option value="black">Charcoal</option><option value="oled">Pure black</option><option value="slate">Slate</option><option value="light">Light</option></select></label>
   <label>Font <select id="s-font"><option value="inter">Inter</option><option value="system">iPhone system</option><option value="mono">Mono</option></select></label>
-  <label>Corners <select id="s-radius"><option value="12px">Soft</option><option value="4px">Sharp</option><option value="20px">Round</option></select></label>
+  <label>Corners <select id="s-radius"><option value="18px">Round</option><option value="12px">Soft</option><option value="26px">Extra round</option><option value="4px">Sharp</option></select></label>
   <label>Spacing <select id="s-density"><option value="normal">Comfortable</option><option value="compact">Compact</option></select></label>
   <label>Text size <select id="s-size"><option value="1">Normal</option><option value="1.1">Large</option><option value="1.2">Extra large</option></select></label></div>
  <div class="card"><h2>Home</h2>
@@ -177,7 +215,10 @@ ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-si
  <div class="card"><h2>Home widgets</h2><div id="widgetEdit" class="page"></div></div>
  <div class="card"><h2>Staying on task</h2>
   <label>On-screen alerts <input type="checkbox" id="s-alerts"></label>
-  <label>Alert sound <input type="checkbox" id="s-sound"></label></div>
+  <label>Alert sound <input type="checkbox" id="s-sound"></label>
+  <label>Keep screen on <input type="checkbox" id="s-awake"></label>
+  <button id="testAlarm">Test the alarm</button>
+  <div class="sub">The alarm rings while this app is open on screen. For alarms when it is closed, send your schedule to Calendar.</div></div>
  <div class="card"><h2>Planning</h2>
   <label>Today opens as <select id="s-dayView"><option value="timeline">Timeline</option><option value="list">List</option></select></label>
   <label>Day starts at <select id="s-dayStart"><option value="0">12 AM</option><option value="5">5 AM</option><option value="6">6 AM</option><option value="7">7 AM</option><option value="8">8 AM</option></select></label>
@@ -223,6 +264,7 @@ ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-si
 
 <dialog id="focusDlg"><h2 id="focusTitle"></h2><div id="clockBig"></div><div class="row"><button id="focusPause">Pause</button><button id="focusStop">Stop</button></div></dialog>
 
+<dialog id="alarm"><div class="sub">Time to start</div><div id="alarmTime"></div><div id="alarmTitle"></div><button class="pri" id="alarmFocus">Start focus</button><button id="alarmSnooze">Snooze 5 minutes</button><button id="alarmDone">Mark done</button><button id="alarmStop">Stop</button></dialog>
 <dialog id="nowDlg"><div class="sub" id="nowLabel"></div><div id="nowTitle"></div><div id="nowCount"></div><div class="sub" id="nowAfter"></div><div class="row"><button id="nowDone">Mark done</button><button class="pri" id="nowFocus">Focus</button></div><button id="nowClose">Close</button></dialog>
 <script>
 const $=id=>document.getElementById(id);
@@ -235,7 +277,7 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
 const WDR='(sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?)';
 const LISTS=[{id:'school',name:'School',color:'#8fb4ff'},{id:'personal',name:'Personal',color:'#7fd6b5'}];
-const DEF={color:'#8fb4ff',bg:'black',font:'inter',radius:'12px',density:'normal',size:'1',name:'',motto:'',greet:true,bar:true,showDone:true,tabHabits:true,tabStats:true,dayView:'timeline',dayStart:'6',hourH:'68',habitsOnDay:true,alerts:true,sound:true,order:['now','progress','top','agenda','overdue','habits','week','note','alerts'],off:[],note:'',appName:'Momentum',log:{},first:'0',clock:'12',hw:'16:00',other:'10:00',lead:'10',focus:25,lists:LISTS};
+const DEF={color:'#8fb4ff',bg:'black',font:'inter',radius:'18px',density:'normal',size:'1',name:'',motto:'',greet:true,bar:true,showDone:true,tabHabits:true,tabStats:true,dayView:'timeline',dayStart:'6',hourH:'68',habitsOnDay:true,alerts:true,sound:true,awake:false,order:['now','progress','top','agenda','overdue','habits','week','note','alerts'],off:[],note:'',appName:'Momentum',log:{},first:'0',clock:'12',hw:'16:00',other:'10:00',lead:'10',focus:25,lists:LISTS};
 const HDEF=[{id:'h-piano',name:'Piano',mins:20,time:'17:00',days:[0,1,2,3,4,5,6],done:[],focus:''},{id:'h-french',name:'French',mins:15,time:'19:00',days:[0,1,2,3,4,5,6],done:[],focus:''}];
 let prefs={...DEF},tasks=[],habitDocs=[],view='month',mode='timeline',morePage='settings',scrollNow=true,page='home',cur=new Date(),col=null,ready=false,editId=null,draft=null,habitId=null,sample=null,downloads=null,listSel='',timer=null;
 
@@ -373,8 +415,12 @@ function item(t,k,showDate){
 }
 function ul(pairs,showDate){const u=el('ul');pairs.forEach(([t,k])=>u.append(item(t,k,showDate)));return u}
 const dayPairs=k=>on(k).filter(t=>prefs.showDone||!isDone(t,k)).map(t=>[t,k]);
+function smooth(change){
+ if(document.startViewTransition&&!document.querySelector('dialog[open]')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(change);
+ else change();
+}
 function toggleTask(t,k){
- const done=isDone(t,k),before=t.done||[];save({...t,done:done?before.filter(x=>x!==k):[...before,k]});
+ const done=isDone(t,k),before=t.done||[];smooth(()=>save({...t,done:done?before.filter(x=>x!==k):[...before,k]}));
  if(!done)toast('Finished “'+t.title+'”','Undo',()=>{const n=tasks.find(x=>x.id===t.id);if(n)save({...n,done:(n.done||[]).filter(x=>x!==k)})});
 }
 const overdue=()=>{const d=key(new Date());return tasks.filter(t=>!t.repeat&&t.date<d&&!isDone(t,t.date)).sort((a,b)=>a.date.localeCompare(b.date))};
@@ -570,27 +616,64 @@ $('nowDlg').onclose=()=>{if(lock)lock.release().catch(()=>{});lock=null};
 $('nowDone').onclick=()=>{const a=agendaNow();if(a.t){toggleTask(a.t,a.k);paintNow()}};
 $('nowFocus').onclick=()=>{const a=agendaNow();if(a.t){$('nowDlg').close();startFocus(a.t.title)}};
 
-/* alerts while the app is open */
-let audio=null;const alerted=new Set();
-addEventListener('pointerdown',()=>{try{audio=audio||new AudioContext();audio.resume()}catch(e){}});
-function chime(){if(!prefs.sound||!audio)return;[660,880].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.18;o.frequency.value=f;g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+.35);o.connect(g).connect(audio.destination);o.start(at);o.stop(at+.36)})}
+/* alerts and alarm while the app is open */
+let audio=null,ringing=null,ringTo=null,stopTo=null,awakeLock=null;const alerted=new Set(),queueAlarm=[],snoozed=[];
+function unlock(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume()}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(n=>addEventListener(n,()=>{unlock();keepAwake()},{passive:true}));
+addEventListener('touchstart',()=>{},{passive:true}); /* lets iPhone show pressed buttons */
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+function beep(){if(!prefs.sound||!audio)return;if(audio.state!=='running')audio.resume();
+ [0,.18,.36].forEach((d,i)=>{const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+d;o.type='triangle';o.frequency.value=[784,988,1319][i];g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.45,at+.02);g.gain.exponentialRampToValueAtTime(.001,at+.3);o.connect(g).connect(audio.destination);o.start(at);o.stop(at+.32)})}
+function ring(a){
+ if(ringing){if(ringing.id!==a.id&&!queueAlarm.some(x=>x.id===a.id))queueAlarm.push(a);return}
+ ringing=a;$('alarmTime').textContent=fmtT(a.time);$('alarmTitle').textContent=a.title;$('alarmDone').hidden=!a.done;
+ document.querySelectorAll('dialog[open]').forEach(d=>{if(d.id==='nowDlg'||d.id==='focusDlg')d.close()});
+ $('alarm').showModal();session('playback');const go=()=>{beep();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}};go();ringTo=setInterval(go,1500);
+ stopTo=setTimeout(()=>{clearInterval(ringTo);session('auto')},60000);
+}
+function hush(){clearInterval(ringTo);clearTimeout(stopTo);session('auto');const a=ringing;ringing=null;if($('alarm').open)$('alarm').close();const n=queueAlarm.shift();if(n)setTimeout(()=>ring(n),400);return a}
+$('alarm').oncancel=e=>{e.preventDefault();hush()};
+$('alarmStop').onclick=()=>hush();
+$('alarmSnooze').onclick=()=>{const a=hush();if(a)snoozed.push({...a,at:Date.now()+3e5});toast('Snoozed for 5 minutes. Keep the app open.')};
+$('alarmDone').onclick=()=>{const a=hush();if(a&&a.done)a.done()};
+$('alarmFocus').onclick=()=>{const a=hush();if(a)startFocus(a.title)};
+$('testAlarm').onclick=()=>{unlock();const n=new Date();ring({id:'test',title:'Test alarm',time:hhmm(n.getHours()*60+n.getMinutes())})};
+async function keepAwake(){
+ try{if(prefs.awake&&!awakeLock&&!document.hidden&&navigator.wakeLock){awakeLock=await navigator.wakeLock.request('screen');awakeLock.onrelease=()=>awakeLock=null}
+  else if(!prefs.awake&&awakeLock){await awakeLock.release();awakeLock=null}}catch(e){awakeLock=null}
+}
 let lastMinute='';
+function checkAlarms(){
+ if(!prefs.alerts)return;
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes(),k=key(now);
+ on(k).filter(t=>!isDone(t,k)).forEach(t=>{const left=mins(t.time)-nm,lead=Math.min(+t.lead||0,60),id=t.id+k+t.time;
+  /* also rings up to 10 minutes late, for when you come back to the app */
+  if(left<=0&&left>=-10&&!alerted.has(id)){alerted.add(id);ring({id,title:t.title,time:t.time,done:()=>{const n=tasks.find(x=>x.id===t.id);if(n&&!isDone(n,k))toggleTask(n,k)}})}
+  else if(left>0&&left<=lead&&!alerted.has(id+'l')){alerted.add(id+'l');beep();toast(t.title+' starts in '+left+' min.','Focus',()=>startFocus(t.title))}});
+ if(prefs.tabHabits)habits().filter(h=>h.days.includes(now.getDay())&&!h.done.includes(k)).forEach(h=>{const left=mins(h.time)-nm,id=h.id+k+h.time;
+  if(left<=0&&left>=-10&&!alerted.has(id)){alerted.add(id);ring({id,title:h.name+' practice',time:h.time,done:()=>{const n=habits().find(x=>x.id===h.id);if(n&&!n.done.includes(k))toggleHabit(n,k)}})}});
+}
 function minuteTick(){
  const now=new Date(),stamp=key(now)+hhmm(now.getHours()*60+now.getMinutes());
  const a=agendaNow(),n=$('liveCount');if(n)n.textContent=countdown(a.t,a.state);
  if($('nowDlg').open)paintNow();
- if(stamp===lastMinute||!ready)return;lastMinute=stamp;
+ for(let i=snoozed.length-1;i>=0;i--)if(Date.now()>=snoozed[i].at){const x=snoozed.splice(i,1)[0];ring(x)}
+ if(!ready)return;checkAlarms();
+ if(stamp===lastMinute)return;lastMinute=stamp;
  const busy=document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName);if(!busy)render();
- if(!prefs.alerts)return;
- const nm=now.getHours()*60+now.getMinutes(),k=key(now);
- on(k).filter(t=>!isDone(t,k)).forEach(t=>{const left=mins(t.time)-nm,lead=Math.min(+t.lead||0,60),due=left<=0&&left>=-2,id=t.id+k+t.time+(left<=0?'s':'l');
-  if((due||(left>0&&left<=lead))&&!alerted.has(id)){alerted.add(id);chime();toast(left>0?t.title+' starts in '+left+' min.':'Time to start: '+t.title,'Focus',()=>startFocus(t.title))}});
 }
 setInterval(minuteTick,1000);
+/* hide the tab bar while the keyboard is up */
+const typingField=e=>e&&e.matches('textarea,input:not([type=checkbox]):not([type=color]):not([type=file])')&&!e.closest('dialog');
+addEventListener('focusin',e=>document.body.classList.toggle('typing',!!typingField(e.target)));
+addEventListener('focusout',()=>setTimeout(()=>document.body.classList.toggle('typing',!!typingField(document.activeElement)),250));
+/* keep the Add button still under your finger while the keyboard is open */
+$('addBtn').onmousedown=e=>e.preventDefault();
 
-const KEYS=['color','bg','font','radius','density','size','name','motto','greet','bar','showDone','tabHabits','tabStats','habitsOnDay','alerts','sound','appName','dayView','dayStart','hourH','first','clock','hw','other','lead','focus'];
+const KEYS=['color','bg','font','radius','density','size','name','motto','greet','bar','showDone','tabHabits','tabStats','habitsOnDay','alerts','sound','awake','appName','dayView','dayStart','hourH','first','clock','hw','other','lead','focus'];
 const ACC=['#8fb4ff','#b9a2ff','#7fd6b5','#e8c170','#ff9fb2','#e9ebee'];
 function applyPrefs(){
+ setTimeout(keepAwake);
  setTimeout(wall);
  const b=document.body,r=b.style;b.classList.toggle('light',prefs.bg==='light');
  const tone={oled:['#000000','#0d0e10','#17191c'],slate:['#12161c','#1a1f27','#232a34']}[prefs.bg];
@@ -685,6 +768,7 @@ $('hDel').onclick=()=>{if($('hDel').textContent==='Delete'){$('hDel').textConten
 /* controls */
 function showPage(p){
  page=p;const sec=p==='more'?morePage:p;
+ $('tabs').style.setProperty('--i',['home','plan','tasks','cal','more'].indexOf(p));
  ['home','plan','cal','tasks','habits','stats','settings'].forEach(x=>$('p-'+x).hidden=x!==sec);
  $('more').hidden=p!=='more';$('dock').hidden=p==='more';
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
@@ -700,7 +784,7 @@ $('add').onsubmit=async e=>{
  let dur=30;const dm=raw.match(/\bfor (\d+(?:\.\d+)?) ?(m|mins?|minutes?|h|hrs?|hours?)\b/i);if(dm){dur=Math.min(720,Math.round(+dm[1]*(dm[2][0].toLowerCase()==='h'?60:1)))||30;raw=raw.replace(dm[0],'').trim()||raw}
  $('addBtn').disabled=true;$('addBtn').textContent='Adding…';
  const g=tags(raw),t={id:uid('t'),...await smartParse(g.text),pri:g.pri,list:g.list,dur,lead:+prefs.lead,done:[],notes:'',subs:[]};
- $('addBtn').disabled=false;$('addBtn').textContent='Add';$('text').value='';
+ $('addBtn').disabled=false;$('addBtn').textContent='Add';$('text').value='';$('text').blur();
  cur=parseKey(t.date);save(t);toast('Scheduled for '+fmtD(cur)+' at '+fmtT(t.time)+'.','Edit',()=>openEdit(t.id));
 };
 $('seg').onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;render()}};
@@ -714,7 +798,7 @@ $('exportAll').onclick=exportAll;
 $('backup').onclick=()=>download('momentum-backup.json',JSON.stringify({tasks,habits:habits(),settings:prefs},null,1));
 $('clearDone').onclick=e=>{const b=e.target,old=tasks.filter(t=>!t.repeat&&isDone(t,t.date));if(!old.length){toast('No finished tasks to delete.');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap to delete '+old.length;return}delete b.dataset.sure;b.textContent='Delete finished tasks';old.forEach(t=>remove(t.id))};
 $('reset').onclick=()=>{if(ready)savePrefs({...DEF,lists:lists(),name:prefs.name})};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){unlock();keepAwake();tick();if(ready)render();minuteTick()}});
 
 function useLocal(){
  col=null;try{tasks=JSON.parse(localStorage.getItem('mTasks'))||[];const x=JSON.parse(localStorage.getItem('mExtra'));if(x){prefs={...DEF,...x.prefs};habitDocs=x.habitDocs||[]}}catch(e){tasks=[]}
