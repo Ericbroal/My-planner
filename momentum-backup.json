@@ -1,0 +1,130 @@
+{
+ "tasks": [
+  {
+   "date": "2026-12-27",
+   "done": [],
+   "lead": 10,
+   "repeat": "",
+   "time": "12:00",
+   "title": "Church",
+   "id": "tmy0cbomtrs2h"
+  },
+  {
+   "date": "2026-12-23",
+   "done": [],
+   "lead": 10,
+   "repeat": "daily",
+   "time": "20:00",
+   "title": "Read",
+   "id": "tmy0cd15oeozm"
+  },
+  {
+   "date": "2026-12-23",
+   "done": [],
+   "lead": 10,
+   "repeat": "",
+   "time": "14:00",
+   "title": "Clean room",
+   "id": "tmy0cfzkpe7is"
+  }
+ ],
+ "habits": [
+  {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "done": [],
+   "focus": "",
+   "mins": 20,
+   "name": "Piano",
+   "time": "17:00",
+   "type": "habit",
+   "id": "h-piano"
+  },
+  {
+   "id": "h-french",
+   "name": "French",
+   "mins": 15,
+   "time": "19:00",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "done": [],
+   "focus": ""
+  }
+ ],
+ "settings": {
+  "color": "#8fb4ff",
+  "bg": "oled",
+  "font": "inter",
+  "radius": "12px",
+  "density": "normal",
+  "size": "1",
+  "name": "Eric",
+  "motto": "",
+  "greet": true,
+  "bar": true,
+  "showDone": true,
+  "tabHabits": true,
+  "tabStats": true,
+  "dayView": "timeline",
+  "dayStart": "6",
+  "hourH": "68",
+  "habitsOnDay": true,
+  "alerts": true,
+  "sound": true,
+  "awake": false,
+  "order": [
+   "now",
+   "progress",
+   "top",
+   "agenda",
+   "overdue",
+   "habits",
+   "week",
+   "note",
+   "alerts"
+  ],
+  "off": [],
+  "note": "",
+  "appName": "Momentum",
+  "log": {},
+  "first": "0",
+  "clock": "12",
+  "hw": "16:00",
+  "other": "10:00",
+  "lead": "10",
+  "focus": 25,
+  "lists": [
+   {
+    "color": "#8fb4ff",
+    "id": "school",
+    "name": "School"
+   },
+   {
+    "color": "#7fd6b5",
+    "id": "personal",
+    "name": "Personal"
+   }
+  ],
+  "chips": true,
+  "compact": false,
+  "id": "prefs",
+  "mode": "dark",
+  "start": "day",
+  "theme": "dawn",
+  "type": "prefs"
+ }
+}
