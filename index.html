@@ -561,7 +561,7 @@ function card(title,action,fn){const c=el('div','card'),h=el('div','head');h.app
 const LABEL={now:'Happening now',next:'Up next',late:'Still open'};
 const builders={
  now(){const a=agendaNow(),c=card(a.t?LABEL[a.state]:'Now',a.t&&'Big view',openNow);
-  if(!a.t){c.append(el('div','big',!ready?'Loading…':on(a.k).length?'All done for today':'Nothing planned'),el('div','sub','Type a task below to add one.'));return c}
+  if(!a.t){c.append(el('div','big',!ready?'Loading…':on(a.k).length?'All done for today':'Nothing planned'),el('div','sub','Type a task below to add one.'),btn('Start focus','pri',()=>startFocus('Focus session')));return c}
   const n=el('div','count',countdown(a.t,a.state));n.id='liveCount';
   c.append(el('div','big',a.t.title),el('div','m',fmtT(a.t.time)+' – '+fmtT(hhmm((mins(a.t.time)+(a.t.dur||30))%1440))),n);
   if(a.after)c.append(el('div','m','Then: '+a.after.title+', '+fmtT(a.after.time)));
