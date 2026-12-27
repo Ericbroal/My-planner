@@ -13,19 +13,19 @@
    "date": "2026-12-23",
    "done": [],
    "lead": 10,
-   "repeat": "daily",
-   "time": "20:00",
-   "title": "Read",
-   "id": "tmy0cd15oeozm"
+   "repeat": "",
+   "time": "14:00",
+   "title": "Clean room",
+   "id": "tmy0cfzkpe7is"
   },
   {
    "date": "2026-12-23",
    "done": [],
    "lead": 10,
-   "repeat": "",
-   "time": "14:00",
-   "title": "Clean room",
-   "id": "tmy0cfzkpe7is"
+   "repeat": "daily",
+   "time": "20:00",
+   "title": "Read",
+   "id": "tmy0cd15oeozm"
   }
  ],
  "habits": [
@@ -46,67 +46,26 @@
    "time": "17:00",
    "type": "habit",
    "id": "h-piano"
-  },
-  {
-   "id": "h-french",
-   "name": "French",
-   "mins": 15,
-   "time": "19:00",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "done": [],
-   "focus": ""
   }
  ],
  "settings": {
-  "color": "#8fb4ff",
-  "bg": "oled",
-  "font": "inter",
-  "radius": "12px",
-  "density": "normal",
-  "size": "1",
-  "name": "Eric",
-  "motto": "",
-  "greet": true,
-  "bar": true,
-  "showDone": true,
-  "tabHabits": true,
-  "tabStats": true,
-  "dayView": "timeline",
-  "dayStart": "6",
-  "hourH": "68",
-  "habitsOnDay": true,
   "alerts": true,
-  "sound": true,
-  "awake": false,
-  "order": [
-   "now",
-   "progress",
-   "top",
-   "agenda",
-   "overdue",
-   "habits",
-   "week",
-   "note",
-   "alerts"
-  ],
-  "off": [],
-  "note": "",
   "appName": "Momentum",
-  "log": {},
-  "first": "0",
+  "bar": true,
+  "bg": "oled",
   "clock": "12",
-  "hw": "16:00",
-  "other": "10:00",
-  "lead": "10",
+  "color": "#8fb4ff",
+  "dayStart": "6",
+  "dayView": "timeline",
+  "density": "normal",
+  "first": "0",
   "focus": 25,
+  "font": "inter",
+  "greet": true,
+  "habitsOnDay": true,
+  "hourH": "68",
+  "hw": "16:00",
+  "lead": "10",
   "lists": [
    {
     "color": "#8fb4ff",
@@ -119,12 +78,29 @@
     "name": "Personal"
    }
   ],
-  "chips": true,
-  "compact": false,
-  "id": "prefs",
-  "mode": "dark",
+  "log": {},
+  "motto": "",
+  "name": "Eric",
+  "note": "",
+  "off": [],
+  "order": [
+   "now",
+   "progress",
+   "top",
+   "agenda",
+   "overdue",
+   "habits",
+   "week",
+   "note",
+   "alerts"
+  ],
+  "other": "10:00",
+  "radius": "12px",
+  "showDone": true,
+  "size": "1",
+  "sound": true,
   "start": "day",
-  "theme": "dawn",
-  "type": "prefs"
+  "tabHabits": true,
+  "tabStats": true
  }
 }
